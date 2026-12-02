@@ -1,0 +1,116 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: angmarqu                                  +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/02 00:00:00 by angmarqu          #+#    #+#             */
+/*   Updated: 2026/12/02 00:00:00 by angmarqu         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
+
+# include <unistd.h>
+# include <stdlib.h>
+
+typedef struct s_node
+{
+	int				value;
+	int				index;
+	struct s_node	*next;
+	struct s_node	*prev;
+}	t_node;
+
+typedef struct s_stack
+{
+	t_node	*top;
+	t_node	*bottom;
+	int		size;
+}	t_stack;
+
+typedef enum e_operation
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR,
+	OP_COUNT
+}	t_operation;
+
+typedef enum e_strategy
+{
+	STRATEGY_ADAPTIVE,
+	STRATEGY_SIMPLE,
+	STRATEGY_MEDIUM,
+	STRATEGY_COMPLEX
+}	t_strategy;
+
+typedef struct s_data
+{
+	t_stack	a;
+	t_stack	b;
+	int		ops[11];
+	int		total;
+	int		silent;
+	int		bench;
+	int		strategy;
+}	t_data;
+
+/* parsing.c - Angelo */
+int		parse_args(int argc, char **argv, t_data *d);
+int		parse_flags(int argc, char **argv, t_data *d);
+
+/* positions.c - Angelo */
+void	assign_positions(t_data *d);
+
+/* disorder.c - Angelo */
+float	compute_disorder(t_data *d);
+
+/* sort_simple.c - Angelo */
+void	sort_simple(t_data *d);
+
+/* sort_complex.c - Angelo */
+void	sort_complex(t_data *d);
+
+/* ops_swap_push.c - Sabrina */
+void	sa(t_data *d);
+void	sb(t_data *d);
+void	ss(t_data *d);
+void	pa(t_data *d);
+void	pb(t_data *d);
+
+/* ops_rotate.c - Sabrina */
+void	ra(t_data *d);
+void	rb(t_data *d);
+void	rr(t_data *d);
+
+/* ops_rev_rotate.c - Sabrina */
+void	rra(t_data *d);
+void	rrb(t_data *d);
+void	rrr(t_data *d);
+
+/* list_utils.c - Sabrina */
+int		stack_size(t_stack *stack);
+int		is_sorted(t_stack *stack);
+void	free_stack(t_stack *stack);
+
+/* sort_medium.c - Sabrina */
+void	sort_medium(t_data *d);
+
+/* bench.c - Sabrina */
+void	print_bench(t_data *d);
+
+/* sort_adaptive.c - Angelo e Sabrina */
+void	sort_adaptive(t_data *d);
+
+#endif
