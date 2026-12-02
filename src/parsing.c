@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:29:14 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/02 12:54:00 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/02 14:08:51 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,31 @@ int	is_number(char *str)
 		i++;
 	}
 	return (1);
+}
+
+long	ft_atol(const char *str)
+{
+	long	nb;
+	int		sign;
+	int		i;
+
+	nb = 0;
+	sign = 1;
+	i = 0;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign = -1;
+		i++;
+	}
+	while (str[i])
+	{
+		nb = nb * 10 + str[i] - '0';
+		if (nb > (long)INT_MAX + 1)
+			return (nb * sign);
+		i++;
+	}
+	return (nb * sign);
 }
 
 /* TODO: validar e converter os argumentos numericos. */
