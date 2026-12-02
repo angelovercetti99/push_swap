@@ -15,6 +15,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <limits.h>
 
 typedef struct s_node
 {
@@ -67,6 +68,8 @@ typedef struct s_data
 }	t_data;
 
 /* parsing.c - Angelo */
+int		is_number(char *str);
+long	ft_atol(const char *str);
 int		parse_args(int argc, char **argv, t_data *d);
 int		parse_flags(int argc, char **argv, t_data *d);
 
