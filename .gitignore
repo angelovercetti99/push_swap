@@ -1,0 +1,5 @@
+push_swap
+checker
+*.o
+*.a
+.DS_Store
