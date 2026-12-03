@@ -74,6 +74,10 @@ int		has_duplicate(t_stack *a, int nb);
 int		parse_args(int argc, char **argv, t_data *d);
 int		parse_flags(int argc, char **argv, t_data *d);
 
+/* node_utils.c - Angelo */
+t_node	*new_node(int value);
+void	stack_add_bottom(t_stack *stack, t_node *node);
+
 /* positions.c - Angelo */
 void	assign_positions(t_data *d);
 

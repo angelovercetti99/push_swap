@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:29:14 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/03 11:30:46 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:59:44 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,9 +73,12 @@ int	has_duplicate(t_stack *a, int nb)
 /* TODO: validar e converter os argumentos numericos. */
 int	parse_args(int argc, char **argv, t_data *d)
 {
-	(void)argc;
-	(void)argv;
-	(void)d;
+	int	i;
+
+	i = 0;
+	if (argv[i][1] == '--')
+		argv++;
+
 	return (0);
 }
 
