@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:29:14 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/02 14:08:51 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/03 11:30:46 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,19 @@ long	ft_atol(const char *str)
 		i++;
 	}
 	return (nb * sign);
+}
+int	has_duplicate(t_stack *a, int nb)
+{
+	t_node	*current;
+
+	current = a->top;
+	while (current != NULL)
+	{
+		if (current->value == nb)
+			return (1);
+		current = current->next;
+	}
+	return (0);
 }
 
 /* TODO: validar e converter os argumentos numericos. */
