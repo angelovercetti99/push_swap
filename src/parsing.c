@@ -55,6 +55,7 @@ long	ft_atol(const char *str)
 	}
 	return (nb * sign);
 }
+
 int	has_duplicate(t_stack *a, int nb)
 {
 	t_node	*current;

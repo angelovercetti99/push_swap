@@ -70,6 +70,7 @@ typedef struct s_data
 /* parsing.c - Angelo */
 int		is_number(char *str);
 long	ft_atol(const char *str);
+int		has_duplicate(t_stack *a, int nb);
 int		parse_args(int argc, char **argv, t_data *d);
 int		parse_flags(int argc, char **argv, t_data *d);
 
