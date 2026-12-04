@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:29:14 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/04 12:34:40 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:50:25 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,6 +102,7 @@ int	parse_flags(int argc, char **argv, t_data *d)
 {
 	int	i;
 	int selectors;
+	int strategy;
 
 	d->strategy = STRATEGY_ADAPTIVE;
 	d->bench = 0;
@@ -120,30 +121,10 @@ int	parse_flags(int argc, char **argv, t_data *d)
 			i++;
 			continue;
 		}
-		if (!ft_strncmp(argv[i], "--simple", 9))
+		strategy = get_strategy(argv[i]);
+		if (strategy != -1)
 		{
-			d->strategy = STRATEGY_SIMPLE;
-			selectors++;
-			i++;
-			continue;
-		}
-		if (!ft_strncmp(argv[i], "--medium", 9))
-		{
-			d->strategy = STRATEGY_MEDIUM;
-			selectors++;
-			i++;
-			continue;
-		}
-		if (!ft_strncmp(argv[i], "--complex", 10))
-		{
-			d->strategy = STRATEGY_COMPLEX;
-			selectors++;
-			i++;
-			continue;
-		}
-		if (!ft_strncmp(argv[i], "--adaptive", 11))
-		{
-			d->strategy = STRATEGY_ADAPTIVE;
+			d->strategy = strategy;
 			selectors++;
 			i++;
 			continue;
@@ -153,4 +134,16 @@ int	parse_flags(int argc, char **argv, t_data *d)
 	if (selectors > 1)
 		return (1);
 	return (0);
+}
+int	get_strategy(char *arg)
+{
+	if (!ft_strncmp(arg, "--simple", 9))
+		return (STRATEGY_SIMPLE);
+	if (!ft_strncmp(arg, "--medium", 9))
+		return (STRATEGY_MEDIUM);
+	if (!ft_strncmp(arg, "--complex", 10))
+		return (STRATEGY_COMPLEX);
+	if (!ft_strncmp(arg, "--adaptive", 11))
+		return (STRATEGY_ADAPTIVE);
+	return (-1);
 }
