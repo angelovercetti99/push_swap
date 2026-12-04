@@ -103,6 +103,7 @@ void	rrr(t_data *d);
 int		stack_size(t_stack *stack);
 int		is_sorted(t_stack *stack);
 void	free_stack(t_stack *stack);
+void	swap_stack(t_stack *stack);
 
 /* sort_medium.c - Sabrina */
 void	sort_medium(t_data *d);

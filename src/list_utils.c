@@ -56,3 +56,23 @@ void	free_stack(t_stack *stack)
 	stack->bottom = NULL;
 	stack->size = 0;
 }
+
+void	swap_stack(t_stack *stack)
+{
+	t_node	*first;
+	t_node	*second;
+
+	if (stack == NULL || stack->size < 2)
+		return ;
+	first = stack->top;
+	second = first->next;
+	stack->top = second;
+	first->next = second->next;
+	second->next = first;
+	second->prev = NULL;
+	first->prev = second;
+	if (first->next != NULL)
+		first->next->prev = first;
+	else
+		stack->bottom = first;
+}
