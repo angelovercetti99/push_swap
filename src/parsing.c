@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:29:14 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/03 12:28:04 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/04 12:34:40 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,11 +98,59 @@ int	parse_args(int argc, char **argv, t_data *d)
 	return (0);
 }
 
-/* TODO: interpretar as flags de estrategia e de benchmark. */
 int	parse_flags(int argc, char **argv, t_data *d)
 {
-	(void)argc;
-	(void)argv;
-	(void)d;
+	int	i;
+	int selectors;
+
+	d->strategy = STRATEGY_ADAPTIVE;
+	d->bench = 0;
+	selectors = 0;
+	i = 1;
+	while (i < argc)
+	{
+		if (ft_strncmp(argv[i], "--", 2))
+		{
+			i++;
+			continue;
+		}
+		if (!ft_strncmp(argv[i], "--bench", 8))
+		{
+			d->bench = 1;
+			i++;
+			continue;
+		}
+		if (!ft_strncmp(argv[i], "--simple", 9))
+		{
+			d->strategy = STRATEGY_SIMPLE;
+			selectors++;
+			i++;
+			continue;
+		}
+		if (!ft_strncmp(argv[i], "--medium", 9))
+		{
+			d->strategy = STRATEGY_MEDIUM;
+			selectors++;
+			i++;
+			continue;
+		}
+		if (!ft_strncmp(argv[i], "--complex", 10))
+		{
+			d->strategy = STRATEGY_COMPLEX;
+			selectors++;
+			i++;
+			continue;
+		}
+		if (!ft_strncmp(argv[i], "--adaptive", 11))
+		{
+			d->strategy = STRATEGY_ADAPTIVE;
+			selectors++;
+			i++;
+			continue;
+		}
+		return (1);
+	}
+	if (selectors > 1)
+		return (1);
 	return (0);
 }
