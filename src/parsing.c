@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:29:14 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/04 13:55:16 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/04 13:58:04 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,4 +97,3 @@ int	parse_args(int argc, char **argv, t_data *d)
 	}
 	return (0);
 }
-
