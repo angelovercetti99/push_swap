@@ -14,33 +14,24 @@
 
 int	stack_size(t_stack *stack)
 {
-	t_node	*current;
-	int		count;
-
-	count = 0;
 	if (stack == NULL)
 		return (0);
-	current = stack->top;
-	while (current != NULL)
-	{
-		count++;
-		current = current->next;
-	}
-	return (count);
+	return (stack->size);
 }
 
 int	is_sorted(t_stack *stack)
 {
 	t_node	*current;
 
-	if (stack == NULL || stack->size <= 1)
-		return (1);
-	if (stack->top == NULL)
+	if (stack == NULL || stack->top == NULL)
 		return (1);
 	current = stack->top;
-	while (current->next != NULL)
+	while (current != NULL)
 	{
-		if (current->index > current->next->index)
+		if (current->index == -1)
+			return (0);
+		if (current->next != NULL
+			&& current->index > current->next->index)
 			return (0);
 		current = current->next;
 	}
