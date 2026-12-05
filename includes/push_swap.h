@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: angmarqu                                  +#+  +:+       +#+        */
+/*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 00:00:00 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/02 00:00:00 by angmarqu         ###   ########.fr       */
+/*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
+/*   Updated: 2026/12/04 13:40:27 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <unistd.h>
 # include <stdlib.h>
+# include <limits.h>
 
 typedef struct s_node
 {
@@ -66,9 +67,17 @@ typedef struct s_data
 	int		strategy;
 }	t_data;
 
-/* parsing.c - Angelo */
+/* parsing.c */
+int		is_number(char *str);
+long	ft_atol(const char *str);
+int		has_duplicate(t_stack *a, int nb);
 int		parse_args(int argc, char **argv, t_data *d);
 int		parse_flags(int argc, char **argv, t_data *d);
+int		get_strategy(char *arg);
+
+/* node_utils.c */
+t_node	*new_node(int value);
+void	stack_add_bottom(t_stack *stack, t_node *node);
 
 /* positions.c - Angelo */
 void	assign_positions(t_data *d);
