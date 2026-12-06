@@ -6,13 +6,12 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/05 12:18:59 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/06 15:13:28 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-/* TODO: atribuir a cada valor a posicao final, de 0 ate n - 1. */
 void	assign_positions(t_data *d)
 {
 	t_node	*current;
