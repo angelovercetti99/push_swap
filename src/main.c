@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/05 12:28:57 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:45:13 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,15 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	assign_positions(&d);
+	d.disorder = compute_disorder(&d);
+	if (d.strategy == STRATEGY_SIMPLE)
+		sort_simple(&d);
+	else if (d.strategy == STRATEGY_MEDIUM)
+		sort_medium(&d);
+	else if (d.strategy == STRATEGY_COMPLEX)
+		sort_complex(&d);
+	else
+		sort_adaptive(&d);
 	free_stack(&d.a);
 	return (0);
 }
