@@ -21,6 +21,8 @@ static int	get_chunk_size(int size)
 	chunk_size = 1;
 	while (chunk_size * chunk_size < size)
 		chunk_size++;
+	if (size >= 500)
+		chunk_size = 30;
 	return (chunk_size);
 }
 
