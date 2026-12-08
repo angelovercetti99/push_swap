@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/06 15:15:54 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:33:03 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ typedef struct s_data
 	int		silent;
 	int		bench;
 	int		strategy;
+	float	disorder;
 }	t_data;
 
 /* parsing.c */
@@ -121,7 +122,7 @@ void	sort_medium(t_data *d);
 /* bench.c - Sabrina */
 void	print_bench(t_data *d);
 
-/* sort_adaptive.c - Angelo e Sabrina */
+/* sort_adaptive.c */
 void	sort_adaptive(t_data *d);
 
 #endif

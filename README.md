@@ -100,13 +100,44 @@ We chose it because it is easy to prove correct, it never needs stack `b` to be 
 
 ### Complex: O(n log n)
 
-<!-- TODO (angmarqu): radix with the indexes, why O(n log n). -->
+Radix sort (LSD, base 2) on the indexes. Every index is a number from 0 to n-1, so it can be written in binary, and each binary digit (bit) is a switch that is either 0 or 1 (`5` = `101`).
+
+The sort does one round per bit, starting with the rightmost one:
+
+1. If `a` is already sorted, nothing is done (0 operations).
+2. Go through every number of `a` once (`size` times): if the current bit of its index is 0, `pb`; if it is 1, `ra`.
+3. `pa` until `b` is empty.
+4. Move on to the next bit and repeat until `a` is sorted.
+
+After the round for bit k, the numbers in `a` are sorted by their last k + 1 bits: the ones with a 0 come back on top of the ones with a 1, and inside each group the order of the previous round is kept. When all the bits are done, `a` is sorted.
+
+The bit is read with `(index >> bit) & 1`, which is the same as `index / 2^bit % 2`. This is why the algorithm uses the indexes and not the values: they are never negative and they use the fewest bits possible.
+
+Why O(n log n): the biggest index is n-1, which has ⌈log₂ n⌉ bits, so there are at most ⌈log₂ n⌉ rounds (9 for 500 numbers). Each round has exactly n `pb`/`ra` and at most n `pa`, so the total is at most 2n⌈log₂ n⌉ operations. The loop stops as soon as `a` is sorted, so it can finish earlier.
+
+We chose it because the number of operations does not depend on the order of the input: the worst case is bounded and always the same, which makes it the safe choice for very disordered stacks.
 
 ### Adaptive
 
-<!-- TODO (required by the subject): rationale for the thresholds (0.2 and 0.5),
-the technique used in each regime, and upper bounds for time and space
-in the push_swap operation model. -->
+The adaptive strategy is the default when no strategy flag is given. It measures the disorder of `a` once, before any operation, and picks one of the three strategies above:
+
+| Disorder | Regime | Technique | Operations (upper bound) |
+|---|---|---|---|
+| `< 0.2` | low | simple (minimum extraction) | O(n²) |
+| `0.2` to `< 0.5` | medium | medium (chunks) | O(n√n) |
+| `≥ 0.5` | high | complex (radix on the indexes) | O(n log n), at most 2n⌈log₂ n⌉ |
+
+**Rationale for the thresholds.** The cost of each strategy depends on the disorder in a different way:
+
+- With low disorder most numbers are already in order, so the next smallest number is usually close to the top of `a` and minimum extraction needs very few rotations. Its O(n²) worst case comes from inputs where each target is far away, which is what high disorder looks like. A sorted input costs 0 operations.
+- The radix always does the same number of rounds, whatever the order of the input. It wastes operations on a nearly sorted stack, but it is the one with the best guarantee when the stack is very disordered.
+- The chunks are in the middle: they move groups of numbers instead of one at a time, so they cope with a moderate amount of disorder better than minimum extraction, and they are cheaper than the radix when the input is partly in order.
+
+The values 0.2 and 0.5 are the limits the subject sets for each regime. A disorder of 0.5 is what a random list gives on average, so anything from 0.5 up is treated as fully random.
+
+**Time.** Measuring the disorder costs no push_swap operations. It compares every pair once, so n(n-1)/2 comparisons, O(n²) of CPU work done only once. After that the number of operations is the bound of the chosen strategy (table above).
+
+**Space.** The two stacks are doubly linked lists with the same n nodes: a node is moved from one stack to the other, never copied. No strategy allocates extra arrays, so the extra memory is O(1) on top of the O(n) nodes.
 
 ### Performance
 
@@ -131,4 +162,4 @@ in the push_swap operation model. -->
 
 <!-- TODO (sabsilva): her part. -->
 
-angmarqu used AI (Claude) as a peer: it explained new concepts (for example `ra` vs `rra` and when to use `.`, `->` and `&`), asked questions to guide the logic of each function, and pointed out mistakes in the code he wrote. It also helped with Norm formatting. All the code in his parts was written by him.
+angmarqu used AI (Claude) as a peer: it explained new concepts (for example `ra` vs `rra` and when to use `.`, `->` and `&`), asked questions to guide the logic of each function, and pointed out mistakes in the code he wrote. It also helped with Norm formatting. All the code in his parts was written by him, except the one-line `get_bit` helper of the radix (`(index >> bit) & 1`), which the AI gave him and explained.
