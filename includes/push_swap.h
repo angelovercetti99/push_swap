@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/04 13:40:27 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/06 15:15:54 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,13 +79,13 @@ int		get_strategy(char *arg);
 t_node	*new_node(int value);
 void	stack_add_bottom(t_stack *stack, t_node *node);
 
-/* positions.c - Angelo */
+/* positions.c */
 void	assign_positions(t_data *d);
 
-/* disorder.c - Angelo */
+/* disorder.c */
 float	compute_disorder(t_data *d);
 
-/* sort_simple.c - Angelo */
+/* sort_simple.c */
 void	sort_simple(t_data *d);
 
 /* sort_complex.c - Angelo */
