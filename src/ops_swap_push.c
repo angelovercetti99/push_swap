@@ -64,7 +64,26 @@ void	ss(t_data *d)
 /* TODO: mover o no do topo de B para o topo de A. */
 void	pa(t_data *d)
 {
-	(void)d;
+	if (d->b.size == 0)
+		return ;
+	t_node	*node_to_move = d->b.top;
+	d->b.top = node_to_move->next;
+	if (d->b.top)
+		d->b.top->prev = NULL;
+	else
+		d->b.bottom = NULL;
+	node_to_move->next = d->a.top;
+	if (d->a.top)
+		d->a.top->prev = node_to_move;
+	d->a.top = node_to_move;
+	if (d->a.size == 0)
+		d->a.bottom = node_to_move;
+	d->a.size++;
+	d->b.size--;
+	d->ops[OP_PA]++;
+	d->total++;
+	if (!d->silent)
+		write(1, "pa\n", 3);
 }
 
 /* TODO: mover o no do topo de A para o topo de B. */
