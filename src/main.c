@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/04 13:57:20 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/05 12:28:57 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,7 @@ int	main(int argc, char **argv)
 		write (2, "Error\n", 6);
 		return (1);
 	}
+	assign_positions(&d);
 	free_stack(&d.a);
 	return (0);
 }
