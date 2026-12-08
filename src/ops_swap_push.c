@@ -64,9 +64,11 @@ void	ss(t_data *d)
 /* TODO: mover o no do topo de B para o topo de A. */
 void	pa(t_data *d)
 {
+	t_node	*node_to_move;
+
 	if (d->b.size == 0)
 		return ;
-	t_node	*node_to_move = d->b.top;
+	node_to_move = d->b.top;
 	d->b.top = node_to_move->next;
 	if (d->b.top)
 		d->b.top->prev = NULL;
