@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/08 14:33:03 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:22:41 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,8 @@ typedef struct s_data
 	int		silent;
 	int		bench;
 	int		strategy;
-	float	disorder;
+	int		used;
+	double	disorder;
 }	t_data;
 
 /* parsing.c */
@@ -84,7 +85,7 @@ void	stack_add_bottom(t_stack *stack, t_node *node);
 void	assign_positions(t_data *d);
 
 /* disorder.c */
-float	compute_disorder(t_data *d);
+double	compute_disorder(t_data *d);
 
 /* sort_simple.c */
 void	sort_simple(t_data *d);
@@ -119,8 +120,12 @@ void	rotate_stack(t_stack *stack);
 /* sort_medium.c - Sabrina */
 void	sort_medium(t_data *d);
 
-/* bench.c - Sabrina */
+/* bench.c */
 void	print_bench(t_data *d);
+
+/* bench_utils.c */
+char	*strategy_name(int s);
+char	*complexity(int s);
 
 /* sort_adaptive.c */
 void	sort_adaptive(t_data *d);

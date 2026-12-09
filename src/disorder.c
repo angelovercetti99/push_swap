@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-float	compute_disorder(t_data *d)
+double	compute_disorder(t_data *d)
 {
 	t_node	*current;
 	t_node	*other;
@@ -36,5 +36,5 @@ float	compute_disorder(t_data *d)
 	}
 	if (!pairs)
 		return (0.0f);
-	return ((float)mistakes / pairs);
+	return ((double)mistakes / pairs);
 }

@@ -18,6 +18,7 @@ SRCS := src/main.c \
 	src/list_utils.c \
 	src/sort_medium.c \
 	src/bench.c \
+	src/bench_utils.c \
 	src/sort_adaptive.c
 
 OBJS := $(SRCS:.c=.o)

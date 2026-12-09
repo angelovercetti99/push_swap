@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/08 14:51:02 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:26:10 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,18 @@
 void	sort_adaptive(t_data *d)
 {
 	if (d->disorder < 0.2)
+	{
+		d->used = STRATEGY_SIMPLE;
 		sort_simple(d);
+	}
 	else if (d->disorder < 0.5)
+	{
+		d->used = STRATEGY_MEDIUM;
 		sort_medium(d);
-	else if (d->disorder >= 0.5)
+	}
+	else
+	{
+		d->used = STRATEGY_COMPLEX;
 		sort_complex(d);
+	}
 }

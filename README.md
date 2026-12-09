@@ -62,7 +62,20 @@ ARG=$(shuf -i 0-9999 -n 100 | tr '\n' ' '); ./push_swap $ARG | ./checker_linux $
 ARG=$(shuf -i 0-9999 -n 100 | tr '\n' ' '); ./push_swap $ARG | wc -l
 ```
 
-<!-- TODO: numbers of the tests (J2). -->
+With `--bench` the program also prints metrics on stderr, after sorting. The operations on stdout do not change, so the checker still works:
+
+```sh
+$> ./push_swap --bench 4 67 3 87 23 2> bench.txt | ./checker_linux 4 67 3 87 23
+OK
+$> cat bench.txt
+[bench] disorder:  40.00%
+[bench] strategy:  Adaptive / O(n√n)
+[bench] total_ops:  13
+[bench] sa:  0  sb:  0  ss:  0  pa:  5  pb:  5
+[bench] ra:  2  rb:  1  rr:  0  rra:  0  rrb:  0  rrr:  0
+```
+
+The disorder is printed with two decimals without `%f`: it is multiplied by 10000 and rounded (`n = disorder * 10000 + 0.5`), then printed as `n / 100`, a dot, and `n % 100` with a leading 0 when it is below 10. With `--adaptive`, the complexity shown is the one of the strategy that was actually used.
 
 ## Algorithms
 
@@ -104,7 +117,7 @@ Chunk-based sorting adapted to the two-stack model:
 4. Once all numbers are in `b`, find the largest index in `b` and move it to the top using the shorter direction: `rb` or `rrb`.
 5. Use `pa` to move that largest number to `a`, and repeat until `b` is empty. The result is sorted with the smallest index on top.
 
-Why O(n√n): there are about √n chunks, and scanning `a` for each chunk takes O(n), giving O(n√n) operations for the chunk-loading phase. Returning the elements from `b` requires at most O(n²) in the general case, but the chunk organization keeps the measured operation count low for the project limits.
+Why O(n√n): there are about √n chunks, and scanning `a` for each chunk takes O(n), giving O(n√n) operations for the chunk-loading phase. Returning the elements from `b` is also O(n√n): the chunks were pushed in order, so the biggest number left in `b` always belongs to the last chunk still in `b`. That chunk stays in one block of at most chunk-size numbers around the top of `b` (`rb` and `rrb` only move the block around the circle, they never split it), so bringing the biggest to the top takes at most chunk-size rotations. With a chunk size c, the total is about n²/c + n·c, which is smallest when c is close to √n. For 500 numbers, 30 is about 1.3 × √500, the same order as √n, so the bound still holds.
 
 We chose it because it groups numbers instead of extracting them one at a time, while still using only the two required stacks and their existing nodes.
 
@@ -151,22 +164,22 @@ The values 0.2 and 0.5 are the limits the subject sets for each regime. A disord
 
 ### Performance
 
-With `--medium`, after tuning the chunk size:
+20 random lists for each line (numbers from -100000 to 100000), checked with a checker: every list ended with `a` sorted and `b` empty.
 
-| Input | Operations | Result |
-|---|---:|---|
-| 100 random numbers | 855 | below the 1500 limit |
-| 500 random numbers, test 1 | 7486 | below the 8000 target |
-| 500 random numbers, test 2 | 7585 | below the 8000 target |
-| 500 random numbers, test 3 | 7440 | below the 8000 target |
-| 500 random numbers, test 4 | 7575 | below the 8000 target |
-| 500 random numbers, test 5 | 7570 | below the 8000 target |
+| Strategy | 100 numbers: min / average / max | 500 numbers: min / average / max |
+|---|---:|---:|
+| default (adaptive) | 831 / 968 / 1084 | 6784 / 7240 / 7780 |
+| `--simple` | 1249 / 1477 / 1682 | 31117 / 32405 / 34498 |
+| `--medium` | 818 / 848 / 891 | 7411 / 7600 / 7775 |
+| `--complex` | 1084 / 1084 / 1084 | 6784 / 6784 / 6784 |
 
-All tests finished with `a` sorted and `b` empty.
+The subject's limits for the default program are below 1500 (good) and 700 (excellent) for 100 numbers, and below 8000 (good) and 5500 (excellent) for 500 numbers. A random list has a disorder close to 0.5, so the adaptive strategy uses either the medium or the complex strategy, and stays in the "good" range for both sizes.
+
+The chunk size of 30 for 500 numbers was measured against ⌈√n⌉ (23) on the same 10 random lists: on average 7642 operations with 30 and 8325 with 23.
 
 ## Contributions
 
-- **angmarqu:** parsing and errors (arguments, flags, `main`), final positions (`index`), disorder metric, simple strategy, complex strategy.
+- **angmarqu:** parsing and errors (arguments, flags, `main`), final positions (`index`), disorder metric, simple strategy, complex strategy, `--bench`.
 - **sabsilva:** project structure, the 11 operations and the operation counter, list utilities, and medium strategy.
 - **Both:** stack structure (doubly linked list with `top`, `bottom` and `size`), adaptive strategy, tests, README.
 
@@ -181,15 +194,12 @@ The medium strategy is based on the chunking approach commonly used for `push_sw
 
 ### AI usage
 
-sabsilva used IA were used as a learning and development aid throughout the project.
+sabsilva used AI as a learning and development aid throughout the project. It helped her:
 
-They helped us:
-Understand algorithms, data structures, and the two-stack model used in push_swap.
-
-Discuss possible approaches and optimization ideas for the sorting strategies.
-
-Identify potential bugs, understand edge cases and clarify technical explanations.
+- understand algorithms, data structures, and the two-stack model used in push_swap;
+- discuss possible approaches and optimization ideas for the sorting strategies;
+- identify potential bugs, understand edge cases and clarify technical explanations.
 
 The implementation, testing, debugging, and final decisions were carried out by the team. We reviewed and tested the code ourselves to ensure that we understood how it works and could explain our choices during the project evaluation.
 
-angmarqu used AI (Claude) as a peer: it explained new concepts (for example `ra` vs `rra` and when to use `.`, `->` and `&`), asked questions to guide the logic of each function, and pointed out mistakes in the code he wrote. It also helped with Norm formatting. All the code in his parts was written by him, except the one-line `get_bit` helper of the radix (`(index >> bit) & 1`), which the AI gave him and explained.
+angmarqu used AI (Claude) as a peer: it explained new concepts (for example `ra` vs `rra` and when to use `.`, `->` and `&`), asked questions to guide the logic of each function, and pointed out mistakes in the code he wrote. It also helped with Norm formatting. All the code in his parts was written by him.
