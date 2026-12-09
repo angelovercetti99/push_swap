@@ -127,6 +127,9 @@ void	print_bench(t_data *d);
 char	*strategy_name(int s);
 char	*complexity(int s);
 
+/* sort_small.c */
+void	sort_small(t_data *d);
+
 /* sort_adaptive.c */
 void	sort_adaptive(t_data *d);
 
