@@ -162,4 +162,4 @@ The values 0.2 and 0.5 are the limits the subject sets for each regime. A disord
 
 <!-- TODO (sabsilva): her part. -->
 
-angmarqu used AI (Claude) as a peer: it explained new concepts (for example `ra` vs `rra` and when to use `.`, `->` and `&`), asked questions to guide the logic of each function, and pointed out mistakes in the code he wrote. It also helped with Norm formatting. All the code in his parts was written by him, except the one-line `get_bit` helper of the radix (`(index >> bit) & 1`), which the AI gave him and explained.
+angmarqu used AI (Claude) as a peer: it explained new concepts (for example `ra` vs `rra` and when to use `.`, `->` and `&`), asked questions to guide the logic of each function, and pointed out mistakes in the code he wrote. It also helped with Norm formatting. All the code in his parts was written by him.

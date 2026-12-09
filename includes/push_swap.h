@@ -119,8 +119,12 @@ void	swap_stack(t_stack *stack);
 /* sort_medium.c - Sabrina */
 void	sort_medium(t_data *d);
 
-/* bench.c - Sabrina */
+/* bench.c */
 void	print_bench(t_data *d);
+
+/* bench_utils.c */
+char	*strategy_name(int s);
+char	*complexity(int s);
 
 /* sort_adaptive.c */
 void	sort_adaptive(t_data *d);
