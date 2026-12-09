@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcpy.c                                        :+:      :+:    :+:   */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
+/*   By: sabsilva <sabsilva@student.42.fr>    +#+  +:+       +#+        */
 /*                                                    +:+ +:+         +:+     */
-/*   Created: 2026/10/14 12:06:02 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/21 17:31:10 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/10/14 12:06:02 by sabsilva       #+#    #+#             */
+/*   Updated: 2026/11/21 17:31:10 by sabsilva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

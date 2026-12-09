@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
+/*   By: sabsilva <sabsilva@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/03 20:13:16 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/10 12:02:41 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/11/03 20:13:16 by sabsilva      #+#    #+#             */
+/*   Updated: 2026/12/09 15:08:27 by sabsilva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

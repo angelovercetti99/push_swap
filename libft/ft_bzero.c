@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bzero.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
+/*   By: sabsilva <sabsilva@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/13 13:11:32 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/10 12:08:22 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/10/13 13:11:32 by sabsilva       #+#    #+#             */
+/*   Updated: 2026/12/09 15:11:36 by sabsilva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

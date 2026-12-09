@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
+/*   By: sabsilva <sabsilva@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/09 11:13:51 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/10 12:02:41 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/11/09 11:13:51 by sabsilva       #+#    #+#             */
+/*   Updated: 2026/11/10 12:02:41 by sabsilva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
