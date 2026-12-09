@@ -52,7 +52,6 @@ void	rrb(t_data *d)
 		write(1, "rrb\n", 4);
 }
 
-/* TODO: executar rra e rrb em simultaneo. */
 void	rrr(t_data *d)
 {
 	int	changed;
