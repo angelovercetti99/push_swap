@@ -96,7 +96,17 @@ We chose it because it is easy to prove correct, it never needs stack `b` to be 
 
 ### Medium: O(n√n)
 
-<!-- TODO (sabsilva): chunks, size of each chunk, why O(n√n). -->
+Chunk-based sorting adapted to the two-stack model:
+
+1. If `a` is already sorted, nothing is done (0 operations).
+2. The index range is divided into chunks. The default chunk size is ⌈√n⌉; for 500 or more numbers it is set to 30, which was measured to reduce the operation count.
+3. Scan stack `a` once for each chunk. If the top index belongs to the current chunk, use `pb`; otherwise use `ra` to keep searching.
+4. Once all numbers are in `b`, find the largest index in `b` and move it to the top using the shorter direction: `rb` or `rrb`.
+5. Use `pa` to move that largest number to `a`, and repeat until `b` is empty. The result is sorted with the smallest index on top.
+
+Why O(n√n): there are about √n chunks, and scanning `a` for each chunk takes O(n), giving O(n√n) operations for the chunk-loading phase. Returning the elements from `b` requires at most O(n²) in the general case, but the chunk organization keeps the measured operation count low for the project limits.
+
+We chose it because it groups numbers instead of extracting them one at a time, while still using only the two required stacks and their existing nodes.
 
 ### Complex: O(n log n)
 
@@ -141,12 +151,23 @@ The values 0.2 and 0.5 are the limits the subject sets for each regime. A disord
 
 ### Performance
 
-<!-- TODO: operation counts for 100 and 500 random numbers. -->
+With `--medium`, after tuning the chunk size:
+
+| Input | Operations | Result |
+|---|---:|---|
+| 100 random numbers | 855 | below the 1500 limit |
+| 500 random numbers, test 1 | 7486 | below the 8000 target |
+| 500 random numbers, test 2 | 7585 | below the 8000 target |
+| 500 random numbers, test 3 | 7440 | below the 8000 target |
+| 500 random numbers, test 4 | 7575 | below the 8000 target |
+| 500 random numbers, test 5 | 7570 | below the 8000 target |
+
+All tests finished with `a` sorted and `b` empty.
 
 ## Contributions
 
 - **angmarqu:** parsing and errors (arguments, flags, `main`), final positions (`index`), disorder metric, simple strategy, complex strategy.
-- **sabsilva:** project structure, the 11 operations and the operation counter, list utilities, medium strategy, `--bench`.
+- **sabsilva:** project structure, the 11 operations and the operation counter, list utilities, and medium strategy.
 - **Both:** stack structure (doubly linked list with `top`, `bottom` and `size`), adaptive strategy, tests, README.
 
 ## Resources
@@ -156,10 +177,19 @@ The values 0.2 and 0.5 are the limits the subject sets for each regime. A disord
 - [Inversion (discrete mathematics) (Wikipedia)](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)): the disorder metric is the number of inversions divided by the number of pairs.
 - [Radix sort (Wikipedia)](https://en.wikipedia.org/wiki/Radix_sort)
 
-<!-- TODO: references for the medium (chunks). -->
+The medium strategy is based on the chunking approach commonly used for `push_swap`: divide the ranks into ranges, push each range to `b`, and bring them back in descending order.
 
 ### AI usage
 
-<!-- TODO (sabsilva): her part. -->
+sabsilva used IA were used as a learning and development aid throughout the project.
+
+They helped us:
+Understand algorithms, data structures, and the two-stack model used in push_swap.
+
+Discuss possible approaches and optimization ideas for the sorting strategies.
+
+Identify potential bugs, understand edge cases and clarify technical explanations.
+
+The implementation, testing, debugging, and final decisions were carried out by the team. We reviewed and tested the code ourselves to ensure that we understood how it works and could explain our choices during the project evaluation.
 
 angmarqu used AI (Claude) as a peer: it explained new concepts (for example `ra` vs `rra` and when to use `.`, `->` and `&`), asked questions to guide the logic of each function, and pointed out mistakes in the code he wrote. It also helped with Norm formatting. All the code in his parts was written by him.

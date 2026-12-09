@@ -11,7 +11,8 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
-
+/* Retorna o tamanho da stack. */
+/* O tempo é independente do número de nós. */
 int	stack_size(t_stack *stack)
 {
 	if (stack == NULL)
@@ -19,6 +20,8 @@ int	stack_size(t_stack *stack)
 	return (stack->size);
 }
 
+/* Retorna 1 se a stack estiver ordenada, 0 caso contrário. */
+/* A função percorre a stack inteira. */
 int	is_sorted(t_stack *stack)
 {
 	t_node	*current;
@@ -38,6 +41,8 @@ int	is_sorted(t_stack *stack)
 	return (1);
 }
 
+/* Liberta a memória da stack e guarda o próximo nó antes do atual. */
+/* Assim, mantém a referência para o nó seguinte. */
 void	free_stack(t_stack *stack)
 {
 	t_node	*current;
@@ -57,6 +62,7 @@ void	free_stack(t_stack *stack)
 	stack->size = 0;
 }
 
+/* Troca os dois primeiros nós da stack.*/
 void	swap_stack(t_stack *stack)
 {
 	t_node	*first;
@@ -75,4 +81,21 @@ void	swap_stack(t_stack *stack)
 		first->next->prev = first;
 	else
 		stack->bottom = first;
+}
+
+/* Move o topo para o fundo sem alterar o número de nós. */
+/* O fundo passa a ser o antigo topo. */
+void	rotate_stack(t_stack *stack)
+{
+	t_node	*top_node;
+
+	if (stack == NULL || stack->size < 2)
+		return ;
+	top_node = stack->top;
+	stack->top = top_node->next;
+	stack->top->prev = NULL;
+	top_node->next = NULL;
+	top_node->prev = stack->bottom;
+	stack->bottom->next = top_node;
+	stack->bottom = top_node;
 }
