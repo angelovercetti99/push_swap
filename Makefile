@@ -6,11 +6,13 @@ INCLUDES := -Iincludes -Ilibft
 
 SRCS := src/main.c \
 	src/parsing.c \
+	src/parse_args.c \
 	src/flags.c \
 	src/node_utils.c \
 	src/positions.c \
 	src/disorder.c \
 	src/sort_simple.c \
+	src/sort_simple_utils.c \
 	src/sort_complex.c \
 	src/ops_swap_push.c \
 	src/ops_rotate.c \
@@ -19,6 +21,7 @@ SRCS := src/main.c \
 	src/sort_medium.c \
 	src/bench.c \
 	src/bench_utils.c \
+	src/sort_small.c \
 	src/sort_adaptive.c
 
 OBJS := $(SRCS:.c=.o)

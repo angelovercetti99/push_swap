@@ -102,6 +102,8 @@ void	sort_medium(t_data *d)
 	int	start;
 	int	end;
 
+	if (d->a.size <= 5)
+		sort_small(d);
 	if (is_sorted(&d->a))
 		return ;
 	size = d->a.size;

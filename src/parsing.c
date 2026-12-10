@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 12:29:14 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/04 13:58:04 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/10 12:45:54 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,34 +66,6 @@ int	has_duplicate(t_stack *a, int nb)
 		if (current->value == nb)
 			return (1);
 		current = current->next;
-	}
-	return (0);
-}
-
-int	parse_args(int argc, char **argv, t_data *d)
-{
-	int		i;
-	long	nb;
-	t_node	*node;
-
-	i = 1;
-	while (i < argc)
-	{
-		if (argv[i][0] == '-' && argv[i][1] == '-')
-		{
-			i++;
-			continue ;
-		}
-		if (!is_number(argv[i]))
-			return (1);
-		nb = ft_atol(argv[i]);
-		if (nb > INT_MAX || nb < INT_MIN || has_duplicate(&d->a, nb))
-			return (1);
-		node = new_node((int)nb);
-		if (!node)
-			return (1);
-		stack_add_bottom(&d->a, node);
-		i++;
 	}
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 11:50:00 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/03 11:48:20 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/10 13:15:46 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,4 +38,19 @@ void	stack_add_bottom(t_stack *stack, t_node *node)
 		stack->top = node;
 	stack->bottom = node;
 	stack->size++;
+}
+
+void	free_split(char **words)
+{
+	int	i;
+
+	if (words == NULL)
+		return ;
+	i = 0;
+	while (words[i])
+	{
+		free(words[i]);
+		i++;
+	}
+	free(words);
 }
