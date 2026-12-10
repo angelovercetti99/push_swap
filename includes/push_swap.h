@@ -90,6 +90,10 @@ double	compute_disorder(t_data *d);
 /* sort_simple.c */
 void	sort_simple(t_data *d);
 
+/* sort_simple_utils.c */
+void	rotate_a_to(t_data *d, int pos);
+void	rotate_b_to(t_data *d, int pos);
+
 /* sort_complex.c - Angelo */
 void	sort_complex(t_data *d);
 

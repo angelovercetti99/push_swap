@@ -11,6 +11,7 @@ SRCS := src/main.c \
 	src/positions.c \
 	src/disorder.c \
 	src/sort_simple.c \
+	src/sort_simple_utils.c \
 	src/sort_complex.c \
 	src/ops_swap_push.c \
 	src/ops_rotate.c \
