@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
+/*   By: sabsilva <sabsilva@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/16 11:02:41 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/16 12:11:36 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/11/16 11:02:41 by sabsilva       #+#    #+#             */
+/*   Updated: 2026/11/16 12:11:36 by sabsilva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

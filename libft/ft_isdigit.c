@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isdigit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
+/*   By: sabsilva <sabsilva@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/06 14:21:18 by sabrinalima       #+#    #+#             */
-/*   Updated: 2026/11/10 11:27:50 by sabrinalima      ###   ########.fr       */
+/*   Created: 2026/10/06 14:21:18 by sabsilva       #+#    #+#             */
+/*   Updated: 2026/11/10 11:27:50 by sabsilva         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
