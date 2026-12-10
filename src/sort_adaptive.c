@@ -14,12 +14,6 @@
 
 void	sort_adaptive(t_data *d)
 {
-	if (d->a.size <= 5)
-	{
-		d->used = STRATEGY_SIMPLE;
-		sort_small(d);
-		return ;
-	}
 	if (d->disorder < 0.2)
 	{
 		d->used = STRATEGY_SIMPLE;

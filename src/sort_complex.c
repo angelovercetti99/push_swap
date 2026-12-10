@@ -22,6 +22,10 @@ void	sort_complex(t_data *d)
 	int	bit;
 	int	size;
 
+	if (d->a.size <= 5)
+		sort_small(d);
+	if (is_sorted(&d->a))
+		return ;
 	bit = 0;
 	while (!is_sorted(&d->a))
 	{

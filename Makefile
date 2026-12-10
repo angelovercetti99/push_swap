@@ -6,6 +6,7 @@ INCLUDES := -Iincludes -Ilibft
 
 SRCS := src/main.c \
 	src/parsing.c \
+	src/parse_args.c \
 	src/flags.c \
 	src/node_utils.c \
 	src/positions.c \

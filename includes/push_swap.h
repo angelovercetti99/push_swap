@@ -73,13 +73,16 @@ typedef struct s_data
 int		is_number(char *str);
 long	ft_atol(const char *str);
 int		has_duplicate(t_stack *a, int nb);
-int		parse_args(int argc, char **argv, t_data *d);
 int		parse_flags(int argc, char **argv, t_data *d);
 int		get_strategy(char *arg);
+
+/* parse_args.c */
+int		parse_args(int argc, char **argv, t_data *d);
 
 /* node_utils.c */
 t_node	*new_node(int value);
 void	stack_add_bottom(t_stack *stack, t_node *node);
+void	free_split(char **words);
 
 /* positions.c */
 void	assign_positions(t_data *d);

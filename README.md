@@ -46,11 +46,11 @@ make re       # fclean + all
 
 Flags can go anywhere in the arguments and `--bench` can be combined with a strategy flag (`./push_swap --complex 3 1 2 --bench`). Only one strategy flag is allowed.
 
-Each number is its own argument: `./push_swap 3 2 1` works, `./push_swap "3 2 1"` is an error.
+Numbers can be separate arguments, inside one string, or both: `./push_swap 3 2 1`, `./push_swap "3 2 1"` and `./push_swap 3 "2 1"` are the same list. Each argument is split on spaces and every word goes through the same checks.
 
 With no arguments the program prints nothing. In any of these cases it prints `Error` followed by a newline on stderr:
 
-- an argument that is not an integer (`12a`, `two`, `""`, `-`)
+- an argument that is not an integer (`12a`, `two`, `-`), or an argument with no number in it (`""`, `" "`)
 - a number outside the `int` range (`2147483648`, `-2147483649`)
 - a duplicate (`3 2 3`, and also `-0 0`)
 - an unknown flag (`--banana`) or more than one strategy flag
@@ -70,10 +70,12 @@ OK
 $> cat bench.txt
 [bench] disorder:  40.00%
 [bench] strategy:  Adaptive / O(n√n)
-[bench] total_ops:  13
-[bench] sa:  0  sb:  0  ss:  0  pa:  5  pb:  5
-[bench] ra:  2  rb:  1  rr:  0  rra:  0  rrb:  0  rrr:  0
+[bench] total_ops:  9
+[bench] sa:  0  sb:  0  ss:  0  pa:  2  pb:  2
+[bench] ra:  4  rb:  0  rr:  0  rra:  1  rrb:  0  rrr:  0
 ```
+
+(The subject shows 13 operations for this list. Ours uses 9 because, with 5 numbers, every strategy goes to `sort_small`.)
 
 The disorder is printed with two decimals without `%f`: it is multiplied by 10000 and rounded (`n = disorder * 10000 + 0.5`), then printed as `n / 100`, a dot, and `n % 100` with a leading 0 when it is below 10. With `--adaptive`, the complexity shown is the one of the strategy that was actually used.
 
@@ -93,19 +95,27 @@ disorder = mistakes / pairs
 
 `1 2 3` gives 0, `3 2 1` gives 1, `3 1 2` gives 2 mistakes in 3 pairs (0.67). With 0 or 1 numbers there are no pairs, so the disorder is 0 (no division by zero).
 
+### Small inputs (5 numbers or fewer)
+
+Every strategy starts the same way: if `a` has 5 numbers or fewer, it calls `sort_small` and stops. Radix or chunks would waste operations on so few numbers (the radix needed 10 operations for 3 numbers). This way a strategy flag never makes a small list worse.
+
+- **2 numbers:** `sa` if they are swapped.
+- **3 numbers:** look at where the biggest one is. On top: `ra`. In the middle: `rra`. At the bottom: nothing. Then, if the first two are swapped, `sa`. At most 2 operations.
+- **4 and 5 numbers:** push the smallest to `b` (brought to the top by the shortest way, `ra` or `rra`) until 3 are left, sort those 3, then `pa` until `b` is empty. At most 10 operations for 5 numbers.
+
 ### Simple: O(n²)
 
-Minimum extraction (a selection sort adapted to two stacks):
+Cheapest insertion (an insertion sort adapted to two stacks). Stack `b` is kept in descending order (biggest on top), and each number of `a` is inserted into its place in `b`:
 
 1. If `a` is already sorted, nothing is done (0 operations).
-2. Look for the number with index 0 (`target`) and find its position in `a`.
-3. Bring it to the top by the shortest way: `ra` if it is in the top half (`pos <= size / 2`), `rra` otherwise.
-4. `pb`, and the next target is index 1, then 2, and so on until `a` is empty.
-5. `pa` until `b` is empty. The numbers come back in order, the smallest on top.
+2. For every number of `a`, compute its cost: the rotations to bring it to the top of `a`, plus the rotations to get `b` ready for it. `b` is ready when its top is the biggest number smaller than it (or, if there is none, the biggest number of `b`). Each rotation goes the shortest way (`ra`/`rra`, `rb`/`rrb`), so a position `p` in a stack of size `s` costs `min(p, s - p)`.
+3. Take the number with the lowest cost, do its rotations, then `pb`. `b` stays in descending order.
+4. Repeat until `a` is empty.
+5. Rotate `b` until its biggest number is on top, then `pa` until `b` is empty. The numbers come back in order, the smallest on top.
 
-Why O(n²): there are n rounds, and in each one finding the target walks the stack and bringing it to the top takes up to n/2 rotations. That is about n × n/2 rotations plus n `pb` and n `pa`, so O(n²) operations.
+Why O(n²): there are n insertions, and each one costs at most n/2 rotations in `a` plus n/2 in `b`, plus one `pb`. That is at most about n² rotations, plus the final rotation and n `pa`, so O(n²) operations. Choosing the cheapest number does not change this bound; it only makes the usual case much cheaper than the worst case. Computing the costs is CPU work and does not add operations.
 
-We chose it because it is easy to prove correct, it never needs stack `b` to be in any order, and it is very good when there are few numbers or when the smallest ones are already near the top.
+We chose it because it is easy to explain (every number goes straight into its final place in `b`) and because it takes advantage of order that is already there: when the input is nearly sorted, most numbers can be inserted with very few rotations.
 
 ### Medium: O(n√n)
 
@@ -146,13 +156,13 @@ The adaptive strategy is the default when no strategy flag is given. It measures
 
 | Disorder | Regime | Technique | Operations (upper bound) |
 |---|---|---|---|
-| `< 0.2` | low | simple (minimum extraction) | O(n²) |
+| `< 0.2` | low | simple (cheapest insertion) | O(n²) |
 | `0.2` to `< 0.5` | medium | medium (chunks) | O(n√n) |
 | `≥ 0.5` | high | complex (radix on the indexes) | O(n log n), at most 2n⌈log₂ n⌉ |
 
 **Rationale for the thresholds.** The cost of each strategy depends on the disorder in a different way:
 
-- With low disorder most numbers are already in order, so the next smallest number is usually close to the top of `a` and minimum extraction needs very few rotations. Its O(n²) worst case comes from inputs where each target is far away, which is what high disorder looks like. A sorted input costs 0 operations.
+- With low disorder most numbers are already in order, so for most of them the place in `b` is right next to where `b` already is, and the cheapest insertion needs very few rotations. Its O(n²) worst case comes from inputs where every number is far from its place, which is what high disorder looks like. A sorted input costs 0 operations.
 - The radix always does the same number of rounds, whatever the order of the input. It wastes operations on a nearly sorted stack, but it is the one with the best guarantee when the stack is very disordered.
 - The chunks are in the middle: they move groups of numbers instead of one at a time, so they cope with a moderate amount of disorder better than minimum extraction, and they are cheaper than the radix when the input is partly in order.
 
@@ -160,33 +170,37 @@ The values 0.2 and 0.5 are the limits the subject sets for each regime. A disord
 
 **Time.** Measuring the disorder costs no push_swap operations. It compares every pair once, so n(n-1)/2 comparisons, O(n²) of CPU work done only once. After that the number of operations is the bound of the chosen strategy (table above).
 
-**Space.** The two stacks are doubly linked lists with the same n nodes: a node is moved from one stack to the other, never copied. No strategy allocates extra arrays, so the extra memory is O(1) on top of the O(n) nodes.
+**Space.** The two stacks are doubly linked lists with the same n nodes: a node is moved from one stack to the other, never copied. No strategy allocates extra arrays, so the extra memory is O(1) on top of the O(n) nodes. (When an argument holds several numbers, parsing splits it into a temporary array of words, freed before the next argument.)
 
 ### Performance
 
-20 random lists for each line (numbers from -100000 to 100000), checked with a checker: every list ended with `a` sorted and `b` empty.
+20 random lists for each line (numbers from -100000 to 100000), each one checked by replaying the operations: every list ended with `a` sorted and `b` empty.
 
 | Strategy | 100 numbers: min / average / max | 500 numbers: min / average / max |
 |---|---:|---:|
-| default (adaptive) | 831 / 968 / 1084 | 6784 / 7240 / 7780 |
-| `--simple` | 1249 / 1477 / 1682 | 31117 / 32405 / 34498 |
-| `--medium` | 818 / 848 / 891 | 7411 / 7600 / 7775 |
+| default (adaptive) | 832 / 950 / 1084 | 6784 / 7159 / 7832 |
+| `--simple` | 603 / 651 / 701 | 5795 / 6047 / 6264 |
+| `--medium` | 822 / 853 / 879 | 7366 / 7577 / 7832 |
 | `--complex` | 1084 / 1084 / 1084 | 6784 / 6784 / 6784 |
 
 The subject's limits for the default program are below 1500 (good) and 700 (excellent) for 100 numbers, and below 8000 (good) and 5500 (excellent) for 500 numbers. A random list has a disorder close to 0.5, so the adaptive strategy uses either the medium or the complex strategy, and stays in the "good" range for both sizes.
+
+On nearly sorted lists (disorder below 0.2) the adaptive strategy uses the simple one: with 500 numbers and a disorder between 15% and 20%, it stayed below 4300 operations in 100 tests.
+
+Small lists, all strategies: at most 2 operations for 3 numbers (all 6 orders) and at most 10 for 5 numbers (all 120 orders).
 
 The chunk size of 30 for 500 numbers was measured against ⌈√n⌉ (23) on the same 10 random lists: on average 7642 operations with 30 and 8325 with 23.
 
 ## Contributions
 
-- **angmarqu:** parsing and errors (arguments, flags, `main`), final positions (`index`), disorder metric, simple strategy, complex strategy, `--bench`.
+- **angmarqu:** parsing and errors (arguments, strings with several numbers, flags, `main`), final positions (`index`), disorder metric, simple strategy, complex strategy, small inputs (`sort_small`), `--bench`.
 - **sabsilva:** project structure, the 11 operations and the operation counter, list utilities, and medium strategy.
 - **Both:** stack structure (doubly linked list with `top`, `bottom` and `size`), adaptive strategy, tests, README.
 
 ## Resources
 
 - [Big O notation (Wikipedia)](https://en.wikipedia.org/wiki/Big_O_notation)
-- [Selection sort (Wikipedia)](https://en.wikipedia.org/wiki/Selection_sort)
+- [Insertion sort (Wikipedia)](https://en.wikipedia.org/wiki/Insertion_sort)
 - [Inversion (discrete mathematics) (Wikipedia)](https://en.wikipedia.org/wiki/Inversion_(discrete_mathematics)): the disorder metric is the number of inversions divided by the number of pairs.
 - [Radix sort (Wikipedia)](https://en.wikipedia.org/wiki/Radix_sort)
 

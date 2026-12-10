@@ -93,13 +93,10 @@ void	sort_simple(t_data *d)
 	int	idx;
 	int	n;
 
+	if (d->a.size <= 5)
+		sort_small(d);
 	if (is_sorted(&d->a))
 		return ;
-	if (d->a.size <= 5)
-	{
-		sort_small(d);
-		return ;
-	}
 	n = d->a.size;
 	while (d->a.size > 0)
 	{
