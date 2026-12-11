@@ -6,7 +6,7 @@
 /*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 14:22:56 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/08 14:33:03 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/08 17:22:41 by angmarqu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,29 +65,37 @@ typedef struct s_data
 	int		silent;
 	int		bench;
 	int		strategy;
-	float	disorder;
+	int		used;
+	double	disorder;
 }	t_data;
 
 /* parsing.c */
 int		is_number(char *str);
 long	ft_atol(const char *str);
 int		has_duplicate(t_stack *a, int nb);
-int		parse_args(int argc, char **argv, t_data *d);
 int		parse_flags(int argc, char **argv, t_data *d);
 int		get_strategy(char *arg);
+
+/* parse_args.c */
+int		parse_args(int argc, char **argv, t_data *d);
 
 /* node_utils.c */
 t_node	*new_node(int value);
 void	stack_add_bottom(t_stack *stack, t_node *node);
+void	free_split(char **words);
 
 /* positions.c */
 void	assign_positions(t_data *d);
 
 /* disorder.c */
-float	compute_disorder(t_data *d);
+double	compute_disorder(t_data *d);
 
 /* sort_simple.c */
 void	sort_simple(t_data *d);
+
+/* sort_simple_utils.c */
+void	rotate_a_to(t_data *d, int pos);
+void	rotate_b_to(t_data *d, int pos);
 
 /* sort_complex.c - Angelo */
 void	sort_complex(t_data *d);
@@ -119,8 +127,15 @@ void	rotate_stack(t_stack *stack);
 /* sort_medium.c - Sabrina */
 void	sort_medium(t_data *d);
 
-/* bench.c - Sabrina */
+/* bench.c */
 void	print_bench(t_data *d);
+
+/* bench_utils.c */
+char	*strategy_name(int s);
+char	*complexity(int s);
+
+/* sort_small.c */
+void	sort_small(t_data *d);
 
 /* sort_adaptive.c */
 void	sort_adaptive(t_data *d);

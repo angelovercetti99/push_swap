@@ -95,7 +95,6 @@ static void	push_max_to_a(t_data *d)
 	pa(d);
 }
 
-/* TODO: implementar a estrategia media para a ordenacao. */
 void	sort_medium(t_data *d)
 {
 	int	size;
@@ -103,6 +102,8 @@ void	sort_medium(t_data *d)
 	int	start;
 	int	end;
 
+	if (d->a.size <= 5)
+		sort_small(d);
 	if (is_sorted(&d->a))
 		return ;
 	size = d->a.size;
