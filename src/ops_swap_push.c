@@ -90,7 +90,7 @@ void	pa(t_data *d)
 		write(1, "pa\n", 3);
 }
 
-/* move o nó do topo de A para o topo de B. */
+/* transfere o nó do topo de A para o topo de B. */
 void	pb(t_data *d)
 {
 	t_node	*node_to_move;

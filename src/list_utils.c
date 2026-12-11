@@ -41,8 +41,8 @@ int	is_sorted(t_stack *stack)
 	return (1);
 }
 
-/* Liberta a memória da stack e guarda o próximo nó antes do atual. */
-/* Assim, mantém a referência para o nó seguinte. */
+/* Libertar a memória dos nós quando o programa termina. */
+/* Também é usado para limpar a memória depois de um erro. */
 void	free_stack(t_stack *stack)
 {
 	t_node	*current;
@@ -83,8 +83,8 @@ void	swap_stack(t_stack *stack)
 		stack->bottom = first;
 }
 
-/* Move o topo para o fundo sem alterar o número de nós. */
-/* O fundo passa a ser o antigo topo. */
+/* É responsável por realizar a rotação da stack, */
+/* movendo o nó do topo para o fundo. */
 void	rotate_stack(t_stack *stack)
 {
 	t_node	*top_node;
