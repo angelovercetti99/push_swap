@@ -28,7 +28,7 @@ static void	reverse_rotate_stack(t_stack *stack)
 	stack->top = bottom_node;
 }
 
-/* Trocar A ao contrario, levando o fundo para o topo. */
+/* Move o fundo de A para o topo */
 void	rra(t_data *d)
 {
 	if (d->a.size < 2)
@@ -40,7 +40,7 @@ void	rra(t_data *d)
 		write(1, "rra\n", 4);
 }
 
-/* Trocar B ao contrario, levando o fundo para o topo. */
+/* Move o fundo de B para o topo. */
 void	rrb(t_data *d)
 {
 	if (d->b.size < 2)
@@ -52,6 +52,7 @@ void	rrb(t_data *d)
 		write(1, "rrb\n", 4);
 }
 
+/* Move os fundos de A e B para o topo. */
 void	rrr(t_data *d)
 {
 	int	changed;
