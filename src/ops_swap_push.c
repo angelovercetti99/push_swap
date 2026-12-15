@@ -55,7 +55,8 @@ void	ss(t_data *d)
 	}
 	if (changed)
 	{
-		d->ops[OP_SS]++;
+		d->ops
+		[OP_SS]++;
 		d->total++;
 		if (!d->silent)
 			write(1, "ss\n", 3);

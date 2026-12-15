@@ -12,6 +12,8 @@
 
 #include "push_swap.h"
 
+/* Usa aproximadamente a raiz quadrada dos elementos por chunk. */
+/* Para 500+ elementos, 30 foi o valor mais eficiente nos testes. */
 static int	get_chunk_size(int size)
 {
 	int	chunk_size;
@@ -26,6 +28,7 @@ static int	get_chunk_size(int size)
 	return (chunk_size);
 }
 
+/* Se o indice pertence ao chunk, faz pb; caso contrario, faz ra. */
 static void	push_chunk(t_data *d, int start, int end)
 {
 	int	to_check;
@@ -42,6 +45,7 @@ static void	push_chunk(t_data *d, int start, int end)
 	}
 }
 
+/* Procura a posicao do maior indice encontrado em B. */
 static int	find_max_position(t_stack *stack)
 {
 	t_node	*current;
@@ -66,6 +70,7 @@ static int	find_max_position(t_stack *stack)
 	return (max_pos);
 }
 
+/* Leva o maior de B ao topo pelo caminho mais curto e faz pa. */
 static void	push_max_to_a(t_data *d)
 {
 	int	pos;
@@ -95,6 +100,7 @@ static void	push_max_to_a(t_data *d)
 	pa(d);
 }
 
+/* Divide A em chunks, envia para B e reconstroi A por ordem. */
 void	sort_medium(t_data *d)
 {
 	int	size;

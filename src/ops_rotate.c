@@ -12,7 +12,8 @@
 
 #include "push_swap.h"
 
-/* Trocar A para cima, levando o topo para o fundo. */
+/* Move o topo de A para o fundo */
+/*utilizamos rotate_stack para realizar a rotação das stacks*/
 void	ra(t_data *d)
 {
 	if (d->a.size < 2)
@@ -24,7 +25,7 @@ void	ra(t_data *d)
 		write(1, "ra\n", 3);
 }
 
-/* Trocar B para cima, levando o topo para o fundo. */
+/* Move o topo de B para o fundo */
 void	rb(t_data *d)
 {
 	if (d->b.size < 2)
@@ -36,7 +37,7 @@ void	rb(t_data *d)
 		write(1, "rb\n", 3);
 }
 
-/* Trocar A e B para cima, levando o topo para o fundo. */
+/* Move os tops de A e B para o fundo */
 void	rr(t_data *d)
 {
 	int	changed;

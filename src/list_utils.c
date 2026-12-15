@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
 /* Retorna o tamanho da stack. */
 /* O tempo é independente do número de nós. */
 int	stack_size(t_stack *stack)
@@ -42,7 +43,8 @@ int	is_sorted(t_stack *stack)
 }
 
 /* Libertar a memória dos nós quando o programa termina. */
-/* Também é usado para limpar a memória depois de um erro. */
+/* Também limpa a memória depois de um erro. */
+/* Assim, evita memory leaks. */
 void	free_stack(t_stack *stack)
 {
 	t_node	*current;
@@ -83,8 +85,7 @@ void	swap_stack(t_stack *stack)
 		stack->bottom = first;
 }
 
-/* É responsável por realizar a rotação da stack, */
-/* movendo o nó do topo para o fundo. */
+/* Move o primeiro nó para o fundo. */
 void	rotate_stack(t_stack *stack)
 {
 	t_node	*top_node;

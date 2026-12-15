@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   flags.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: angmarqu <angmarqu@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: sabrinalima <sabrinalima@student.42.fr>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 13:37:40 by angmarqu          #+#    #+#             */
-/*   Updated: 2026/12/04 13:37:40 by angmarqu         ###   ########.fr       */
+/*   Updated: 2026/12/15 11:53:33 by sabrinalima      ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
